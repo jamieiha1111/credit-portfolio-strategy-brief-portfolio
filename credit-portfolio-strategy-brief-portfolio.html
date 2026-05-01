@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Commercial Credit Portfolio Strategy Brief — Case Study · Jamie Iha</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d2240; --slate: #4a6080; --slate-light: #8fa3bb;
+    --green: #2d7a5f; --green-pale: #e8f5f0;
+    --off-white: #f7f8fa; --white: #ffffff;
+    --border: #e2e8f0; --border-dark: #c8d5e3;
+    --text-primary: #0d2240; --text-secondary: #4a6080; --text-muted: #8fa3bb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+  body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--text-primary);line-height:1.7;font-size:16px}
+
+  .nav{padding:20px 32px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(255,255,255,0.95);backdrop-filter:blur(8px);z-index:100}
+  .nav-label{font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted)}
+  .nav-name{font-family:'DM Mono',monospace;font-size:11px;font-weight:500;color:var(--navy);letter-spacing:.08em;text-decoration:none}
+  .nav-name:hover{color:var(--green)}
+
+  .hero{max-width:780px;margin:0 auto;padding:80px 32px 60px;border-bottom:1px solid var(--border)}
+  .hero-eyebrow{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);margin-bottom:20px}
+  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(28px,6vw,48px);font-weight:700;line-height:1.1;color:var(--navy);letter-spacing:-.02em;margin-bottom:12px}
+  .hero h1 em{font-style:italic;color:var(--slate);font-weight:400}
+  .hero-sub{font-size:16px;color:var(--text-secondary);line-height:1.65;margin-bottom:28px;max-width:600px}
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:3px;border:1px solid var(--border);color:var(--slate);background:var(--off-white)}
+  .tag-green{background:var(--green-pale);color:var(--green);border-color:rgba(45,122,95,0.2)}
+
+  .glance-section{max-width:780px;margin:0 auto;padding:60px 32px;border-bottom:1px solid var(--border)}
+  .section-eyebrow{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);margin-bottom:24px}
+  .glance-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  @media(min-width:600px){.glance-grid{grid-template-columns:repeat(4,1fr)}}
+  .glance-card{border:1px solid var(--border);border-radius:8px;padding:18px 16px}
+  .glance-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px}
+  .glance-value{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--navy);line-height:1;margin-bottom:4px}
+  .glance-sub{font-size:11px;color:var(--text-muted);line-height:1.4}
+
+  .content{max-width:780px;margin:0 auto;padding:0 32px}
+  .content-section{padding:60px 0;border-bottom:1px solid var(--border)}
+  .content-section h2{font-family:'Playfair Display',serif;font-size:24px;font-weight:600;color:var(--navy);margin-bottom:20px;letter-spacing:-.01em}
+  .content-section p{font-size:15.5px;color:var(--text-secondary);margin-bottom:16px;line-height:1.75}
+  .content-section p:last-child{margin-bottom:0}
+  .content-section p strong{color:var(--text-primary);font-weight:600}
+
+  /* FORMULA BLOCK */
+  .formula-block{background:#f0f3f8;border:1px solid var(--border-dark);border-radius:8px;padding:20px 24px;margin:20px 0;font-family:'DM Mono',monospace;font-size:13px;line-height:2;color:var(--navy)}
+  .formula-block .f-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;font-family:'DM Sans',sans-serif;font-weight:600}
+  .formula-block .f-eq{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+  .formula-block .f-eq:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+  .formula-block .f-note{font-size:11px;color:var(--text-muted);font-family:'DM Sans',sans-serif;margin-top:4px;line-height:1.5}
+
+  /* ASSUMPTION TABLE */
+  .assumption-table{width:100%;border-collapse:collapse;margin-top:20px;font-size:14px}
+  .assumption-table th{font-family:'DM Mono',monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);padding:8px 12px;text-align:left;border-bottom:2px solid var(--border);background:var(--off-white)}
+  .assumption-table td{padding:12px;border-bottom:1px solid var(--border);vertical-align:top}
+  .assumption-table tr:last-child td{border-bottom:none}
+  .assumption-table td:first-child{font-family:'DM Mono',monospace;font-size:12px;font-weight:500;color:var(--navy);white-space:nowrap}
+  .assumption-table td:nth-child(2){font-family:'DM Mono',monospace;font-size:13px;font-weight:700;color:var(--navy);white-space:nowrap}
+  .assumption-table td:last-child{font-size:13px;color:var(--text-secondary);line-height:1.55}
+  .assumption-table a{color:var(--slate);text-decoration:underline}
+
+  /* LIMITATIONS */
+  .limit-grid{display:grid;grid-template-columns:1fr;gap:0;margin-top:20px}
+  @media(min-width:600px){.limit-grid{grid-template-columns:repeat(2,1fr)}}
+  .limit-item{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--border)}
+  .limit-item:last-child{border-bottom:none}
+  .limit-dot{width:5px;height:5px;border-radius:50%;background:var(--slate-light);flex-shrink:0;margin-top:8px}
+  .limit-text{font-size:13.5px;color:var(--text-secondary);line-height:1.55}
+  .limit-text strong{color:var(--navy);font-weight:600;display:block;margin-bottom:2px}
+
+  /* TOOL SECTION */
+  .tool-frame{background:var(--navy);border-radius:10px;padding:24px;margin-top:24px}
+  .tool-frame-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+  .tool-frame-label::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.1)}
+  .tool-link-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:12px}
+  @media(min-width:600px){.tool-link-card{flex-direction:row;align-items:center;justify-content:space-between}}
+  .tool-link-title{font-family:'Playfair Display',serif;font-size:19px;font-weight:600;color:rgba(255,255,255,.95);margin-bottom:6px}
+  .tool-link-sub{font-size:12.5px;color:rgba(255,255,255,.5);line-height:1.5}
+  .tool-link-btn{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.9);text-decoration:none;padding:12px 20px;border-radius:6px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;transition:all .2s ease;flex-shrink:0}
+  .tool-link-btn:hover{background:rgba(255,255,255,.2);transform:translateY(-1px)}
+
+  /* FEATURES */
+  .features-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:24px}
+  @media(min-width:600px){.features-grid{grid-template-columns:repeat(2,1fr)}}
+  .feature-card{border:1px solid var(--border);border-radius:8px;padding:20px}
+  .feature-badge{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--green);background:var(--green-pale);border:1px solid rgba(45,122,95,.2);padding:3px 8px;border-radius:3px;display:inline-block;margin-bottom:10px}
+  .feature-title{font-family:'Playfair Display',serif;font-size:15px;font-weight:600;color:var(--navy);margin-bottom:6px}
+  .feature-desc{font-size:13px;color:var(--text-secondary);line-height:1.6}
+
+  /* STAR */
+  .star-grid{border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-top:20px}
+  .star-row{display:grid;grid-template-columns:90px 1fr;border-bottom:1px solid var(--border)}
+  .star-row:last-child{border-bottom:none}
+  .star-label{background:var(--off-white);padding:20px 16px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);font-weight:500;display:flex;align-items:center;border-right:1px solid var(--border)}
+  .star-content{padding:20px;font-size:13.5px;color:var(--text-secondary);line-height:1.65}
+  .star-content strong{color:var(--text-primary);font-weight:600}
+
+  /* SKILLS */
+  .skills-wrap{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .skill-tag{font-size:12.5px;color:var(--text-secondary);background:var(--off-white);border:1px solid var(--border);padding:6px 14px;border-radius:4px}
+
+  /* TAKEAWAY */
+  .takeaway-section{padding:60px 0 80px}
+  .takeaway-box{background:var(--navy);border-radius:12px;padding:40px;color:rgba(255,255,255,.85)}
+  .takeaway-box h2{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:white;margin-bottom:16px;letter-spacing:-.01em}
+  .takeaway-box p{font-size:14.5px;line-height:1.75;color:rgba(255,255,255,.7);margin-bottom:12px}
+  .takeaway-box p:last-child{margin-bottom:0}
+  .takeaway-box strong{color:rgba(255,255,255,.95)}
+
+  .footer{border-top:1px solid var(--border);padding:28px 32px;text-align:center;font-family:'DM Mono',monospace;font-size:10.5px;color:var(--text-muted);letter-spacing:.04em}
+
+  .fade-in{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+  .fade-in.visible{opacity:1;transform:translateY(0)}
+
+  @media(max-width:600px){.hero{padding:48px 20px 40px}.glance-section{padding:40px 20px}.content{padding:0 20px}.content-section{padding:40px 0}.takeaway-section{padding:40px 0 60px}.takeaway-box{padding:28px 24px}.nav{padding:16px 20px}.star-row{grid-template-columns:70px 1fr}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <span class="nav-label">Portfolio Case Study · Commercial Credit & Risk Strategy</span>
+  <a href="https://jmeihadsgn.wixstudio.com/jamieiha" class="nav-name">Jamie Iha</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-eyebrow">Portfolio Case Study · Financial Modeling & Credit Strategy</div>
+  <h1>Commercial Credit<br>Portfolio Strategy Brief<br><em>Hawaii Market Scenario Modeling Tool</em></h1>
+  <p class="hero-sub">
+    A portfolio-level scenario modeling tool built from first principles and calibrated to Hawaii's commercial real estate lending environment using 2025 data from the FDIC, Federal Reserve, and Mortgage Bankers Association.
+  </p>
+  <div class="tag-row">
+    <span class="tag tag-green">Independent Project</span>
+    <span class="tag">Financial Modeling</span>
+    <span class="tag">Credit Risk Analysis</span>
+    <span class="tag">Hawaii CRE Market</span>
+    <span class="tag">NPV & Stress Testing</span>
+    <span class="tag">Executive Communication</span>
+  </div>
+</section>
+
+<section class="glance-section fade-in">
+  <div class="section-eyebrow">Project at a Glance</div>
+  <div class="glance-grid">
+    <div class="glance-card">
+      <div class="glance-label">Audience</div>
+      <div class="glance-value" style="font-size:16px;line-height:1.3;">CCO / Board</div>
+      <div class="glance-sub">Chief Credit Officer & Board Risk Committee level</div>
+    </div>
+    <div class="glance-card">
+      <div class="glance-label">Data</div>
+      <div class="glance-value" style="font-size:16px;line-height:1.3;">2025</div>
+      <div class="glance-sub">FDIC Q1 2025 · Fed/NBER · MBA Q2 2025</div>
+    </div>
+    <div class="glance-card">
+      <div class="glance-label">Tool Type</div>
+      <div class="glance-value" style="font-size:16px;line-height:1.3;">Live</div>
+      <div class="glance-sub">Real-time scenario modeling, 4 interactive sliders</div>
+    </div>
+    <div class="glance-card">
+      <div class="glance-label">Scope</div>
+      <div class="glance-value" style="font-size:16px;line-height:1.3;">Portfolio</div>
+      <div class="glance-sub">Portfolio-level strategy. Not an underwriting tool.</div>
+    </div>
+  </div>
+</section>
+
+<div class="content">
+
+  <!-- PROBLEM -->
+  <section class="content-section fade-in">
+    <h2>The Problem</h2>
+    <p>
+      The core tension in commercial lending portfolio strategy — how aggressively to approve loans given a specific default rate and return environment — is rarely modeled in a way that executives can interact with in real time. Most credit reporting is backward-looking: delinquency rates, charge-off history, portfolio balances. The forward-looking question — <strong>at what approval rate does our risk-adjusted return peak, and how sensitive is that to a change in default assumptions?</strong> — typically gets answered in a static quarterly spreadsheet, if at all.
+    </p>
+    <p>
+      In Hawaii specifically, that analysis looks different than the mainland. Land scarcity creates a structural floor under collateral values. A stable, diversified economy (tourism, military, government) produces lower default volatility than mainland markets exposed to single-industry concentration. A relationship-driven, lower-volume deal environment means each individual loan carries outsized portfolio impact relative to a high-volume consumer book. National default rate benchmarks and loss severity assumptions do not translate directly.
+    </p>
+    <p>
+      This tool was built to model that specific problem — the optimal approval rate decision for a Hawaii community bank commercial portfolio — using current 2025 data and Hawaii-specific calibration.
+    </p>
+  </section>
+
+  <!-- METHODOLOGY -->
+  <section class="content-section fade-in">
+    <h2>Model Methodology</h2>
+    <p>The model is built on six sequential formulas. Each is stated explicitly below with its data rationale.</p>
+
+    <div class="formula-block">
+      <div class="f-eq">
+        <div class="f-label">Formula 1 — Annual Loan Volume</div>
+        <strong>Annual Loan Volume = Monthly Applications × Approval Rate × Avg Loan Size × 12</strong>
+        <div class="f-note">Scales monthly deal flow to an annualized portfolio volume figure. Monthly applications default to 45, reflecting relationship-driven Hawaii community bank deal pace rather than high-volume consumer origination.</div>
+      </div>
+      <div class="f-eq">
+        <div class="f-label">Formula 2 — Annual Interest Income</div>
+        <strong>Annual Interest Income = Annual Loan Volume × Net Interest Margin</strong>
+        <div class="f-note">NIM default: 4.10%. Source: FDIC Q1 2025 community bank NIM = 3.46% (4th consecutive quarterly increase; ICBA May 2025). Commercial CRE carries approximately 60–70 basis points above the portfolio NIM average. Hawaii commercial rate environment per Commercial Loan Direct Hawaii 2025.</div>
+      </div>
+      <div class="f-eq">
+        <div class="f-label">Formula 3 — Annual Expected Loss</div>
+        <strong>Annual Expected Loss = Annual Loan Volume × Default Rate × Loss Severity</strong>
+        <div class="f-note">Default Rate default: 1.2%. Source: MBA Q2 2025 bank/thrift CRE delinquency = 1.29%; Hawaii set below national avg given land scarcity, Hawaii Island unemployment 2.50% (Colliers Dec 2025), and historically low foreclosure rates (ATTOM Q1 2024). Loss Severity default: 38%. Source: Federal Reserve/NBER W31970 — banks recover ~70% of CRE loan balances on default (avg ~30% loss); Hawaii CRE premium applied due to stronger collateral but slower commercial liquidation timelines vs. residential.</div>
+      </div>
+      <div class="f-eq">
+        <div class="f-label">Formula 4 — Annual Net Return</div>
+        <strong>Annual Net Return = Annual Interest Income − Annual Expected Loss</strong>
+        <div class="f-note">Pre-expense net return on the commercial loan portfolio. Does not include operating costs, provisioning, or overhead. Use as directional return metric, not accounting net income.</div>
+      </div>
+      <div class="f-eq">
+        <div class="f-label">Formula 5 — 5-Year Net Present Value</div>
+        <strong>NPV = Σ [ Annual Net Return ÷ (1 + Discount Rate)^Year ]  for Y = 1 to 5</strong>
+        <div class="f-note">Discounts future net returns to present value using a 9% discount rate, reflecting cost of capital and opportunity cost for a community bank. Standard DCF approach. Assumes stable annual return across the horizon — does not model origination vintage curves or portfolio seasoning.</div>
+      </div>
+      <div class="f-eq">
+        <div class="f-label">Formula 6 — Break-Even Default Rate</div>
+        <strong>Break-Even Default Rate = NIM ÷ Loss Severity</strong>
+        <div class="f-note">The maximum default rate before the portfolio stops being profitable in aggregate. At NIM 4.10% and Loss Severity 38%: Break-Even = 4.10% ÷ 38% ≈ 10.8%. <strong>Important caveat:</strong> This is a pre-expense approximation and represents an upper bound. The true break-even — after operating costs and loan loss provisioning — is materially lower. Use as a directional ceiling, not a precise operating threshold.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HAWAII ASSUMPTIONS -->
+  <section class="content-section fade-in">
+    <h2>Hawaii Market Assumptions — 2025 Data</h2>
+    <p>All default assumptions are calibrated to Hawaii commercial real estate conditions using the most current available data as of 2025. Adjustable via the Advanced Assumptions panel in the tool.</p>
+
+    <table class="assumption-table">
+      <thead>
+        <tr>
+          <th>Input</th>
+          <th>Default Value</th>
+          <th>Rationale & Source</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Net Interest Margin</td>
+          <td>4.10%</td>
+          <td>FDIC Q1 2025: community bank NIM = 3.46%, rising for the 4th consecutive quarter (ICBA, May 2025). Commercial CRE premium ~65bp above portfolio average. Hawaii commercial loan rates range 4.93–12.95% depending on structure (Commercial Loan Direct Hawaii 2025). · <a href="https://www.fdic.gov/news/press-releases/2025/fdic-insured-institutions-reported-return-assets-116-percent-and-net" target="_blank">FDIC Q1 2025</a> · <a href="https://icba.org/newsroom/news-and-articles/2025/05/29/community-bank-net-income-increases-in-q1" target="_blank">ICBA May 2025</a></td>
+        </tr>
+        <tr>
+          <td>Loss Severity</td>
+          <td>38%</td>
+          <td>Federal Reserve/NBER Working Paper W31970: banks recover ~70% of CRE loan principal on default (avg loss ~30%). Hawaii CRE collateral premium — land scarcity and stable property values — justifies below-national assumption, but commercial liquidation timelines are longer than residential, supporting a 38% estimate. FDIC/SSRN study of 14,000+ distressed CRE loans (Johnston & Shibut 2015) confirms LGD varies significantly by market conditions and loan seasoning. · <a href="https://www.nber.org/system/files/working_papers/w31970/w31970.pdf" target="_blank">NBER W31970</a> · <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2608442" target="_blank">FDIC/SSRN CRE LGD Study</a></td>
+        </tr>
+        <tr>
+          <td>Default Rate</td>
+          <td>1.2%</td>
+          <td>MBA Q2 2025 Loan Performance Survey: bank/thrift CRE delinquency = 1.29% (90+ days delinquent or non-accrual). Hawaii set below national average given: (1) Hawaii Island unemployment 2.50% Dec 2025 (Colliers), one of lowest recent levels; (2) Hawaii foreclosure rate among the lowest nationally (ATTOM Q1 2024); (3) Hawaii CRE described as "capital-available but capital-protected" with conservative underwriting and strong sponsorship requirements (Commercial Loan Direct 2025). · <a href="https://www.mba.org/news-and-research/newsroom/news/2025/09/11/commercial-and-multifamily-mortgage-delinquency-rates-increased-in-second-quarter-2025" target="_blank">MBA Q2 2025</a> · <a href="https://www.colliers.com/en/research/hawaii/hawaii-island-market-report-2025" target="_blank">Colliers Hawaii 2025</a></td>
+        </tr>
+        <tr>
+          <td>Average Loan Size</td>
+          <td>$3.5M</td>
+          <td>FHB's CRE portfolio totaled $4.41B as of Q1 2025 (FHB 10-Q, March 2025). Bank of Hawaii Q1 2025 investor materials show average CRE exposure by segment: multi-family $3.1M, office $1.8M, retail $2.5M, construction $4.1M, industrial $13.6M. FHB holds Hawaii's largest CRE loan portfolio and regularly originates deals ranging from $500K to $50M+. Model slider range expanded accordingly. · <a href="https://www.sec.gov/Archives/edgar/data/0000036377/000155837025006291/fhb-20250331x10q.htm" target="_blank">FHB Q1 2025 10-Q</a> · <a href="https://ir.boh.com/static-files/fd378963-28cb-41de-b2dc-cc0775c537da" target="_blank">BOH Q1 2025 Investor Materials</a></td>
+        </tr>
+        <tr>
+          <td>Monthly Applications</td>
+          <td>45</td>
+          <td>Commercial lending in Hawaii is relationship-driven, not volume-driven. Local and regional banks dominate; relationships, deposits, and borrower reputation drive deal flow. Lower volume, higher deal quality is the characteristic pattern. Institutional mainland lenders participate selectively for large stabilized Oahu assets only. (Commercial Loan Direct Hawaii 2025; Brevitas Hawaii CRE 2025) · <a href="https://brevitas.com/blog/hawaii-commercial-real-estate-market-trends-investment-outlook" target="_blank">Brevitas Hawaii CRE 2025</a></td>
+        </tr>
+        <tr>
+          <td>Discount Rate</td>
+          <td>9%</td>
+          <td>Standard community bank cost of capital assumption for NPV analysis. Reflects opportunity cost of capital deployment in a post-rate-tightening environment. Adjustable in model Advanced Assumptions panel.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- TOOL LINK -->
+  <section class="content-section fade-in">
+    <h2>The Tool</h2>
+    <p>Move the sliders and watch every metric update in real time — 5-year NPV, expected loss rate, portfolio health score, break-even default rate, stress-case NPV (+25% default), sensitivity analysis, and a Credit Committee Brief export. Calibrated for Hawaii commercial real estate market conditions using 2025 data. Loan size range $500K–$50M reflects FHB's actual CRE deal spectrum per Q1 2025 SEC filings.</p>
+
+    <div class="tool-frame">
+      <div class="tool-frame-label">Live Interactive Tool</div>
+      <div class="tool-link-card">
+        <div>
+          <div class="tool-link-title">Commercial Credit Portfolio Strategy Brief</div>
+          <div class="tool-link-sub">Hawaii commercial lending · 2025 data · Real-time scenario modeling · Credit Committee export</div>
+        </div>
+        <a href="https://jamieiha1111.github.io/credit-portfolio-strategy-brief/" target="_blank" class="tool-link-btn">
+          Try it live →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="content-section fade-in">
+    <h2>Feature Breakdown</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-badge">Scenario Inputs</span>
+        <div class="feature-title">Live Scenario Controls</div>
+        <div class="feature-desc">Four sliders — approval rate, monthly deal volume, average loan size ($500K–$15M), and default rate (0.3%–8%). All calibrated to Hawaii commercial CRE scale. Every output metric updates in real time on slider movement.</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-badge">Risk Analysis</span>
+        <div class="feature-title">Break-Even & Stress Testing</div>
+        <div class="feature-desc">Calculates the maximum default rate before portfolio-level profitability turns negative (NIM ÷ Loss Severity), with an explicit caveat that this is a pre-expense upper bound. Stress-case NPV at +25% default rate deterioration shown alongside base case.</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-badge">Visualization</span>
+        <div class="feature-title">Tradeoff Curve</div>
+        <div class="feature-desc">Risk-adjusted return plotted across the full approval rate range (40%–85%), with under-lending, optimal, and risk zones marked. Current position updates dynamically. Quality degradation penalty applied at high approval rates reflecting marginal borrower risk.</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-badge">Portfolio Health</span>
+        <div class="feature-title">Portfolio Health Score</div>
+        <div class="feature-desc">Composite indicator combining NIM coverage ratio (50% weight), default rate distance from break-even (35% weight), and approval rate discipline (15% weight). Provides a single at-a-glance portfolio quality signal for executive review.</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-badge">Sensitivity</span>
+        <div class="feature-title">Primary Lever Analysis</div>
+        <div class="feature-desc">Quantifies the relative NPV impact of a 10% change in approval rate vs. default rate vs. loan volume — identifying which variable has the highest marginal strategic impact under current assumptions.</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-badge">Export</span>
+        <div class="feature-title">Credit Committee Brief</div>
+        <div class="feature-desc">One-click export of a formatted memo including recommendation, complete model formulas with live calculated values, risk assessment, 2025-sourced assumptions, and suggested next step. Includes data source citations.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIMITATIONS -->
+  <section class="content-section fade-in">
+    <h2>Model Limitations</h2>
+    <p>
+      This tool models portfolio-level approval strategy. It is intentionally scoped to that question and does not perform individual deal underwriting. The following dimensions are outside its scope by design and would require separate analysis:
+    </p>
+    <div class="limit-grid">
+      <div>
+        <div class="limit-item">
+          <div class="limit-dot"></div>
+          <div class="limit-text"><strong>Individual borrower creditworthiness</strong>No assessment of a specific borrower's DSCR, debt capacity, repayment history, or financial statements. That is the underwriter's function.</div>
+        </div>
+        <div class="limit-item">
+          <div class="limit-dot"></div>
+          <div class="limit-text"><strong>Collateral quality and LTV</strong>Loss severity is applied as a uniform portfolio assumption. Specific property appraisal, condition, LTV ratio, and market liquidity per deal are not captured.</div>
+        </div>
+        <div class="limit-item">
+          <div class="limit-dot"></div>
+          <div class="limit-text"><strong>Guarantor strength</strong>Personal and corporate guarantees, which materially affect loss given default on commercial loans, are not modeled.</div>
+        </div>
+        <div class="limit-item">
+          <div class="limit-dot"></div>
+          <div class="limit-text"><strong>Covenant structures</strong>Loan performance covenants, triggers, and cure provisions — which significantly shape real-world credit outcomes — are outside scope.</div>
+        </div>
+      </div>
+      <div>
+        <div class="limit-item">
+          <div class="limit-dot"></div>
+          <div class="limit-text"><strong>Concentration risk by borrower or sector</strong>The model assumes uniform distribution. In practice, two $10M relationships represent far more concentration risk than twenty $1M relationships.</div>
+        </div>
+        <div class="limit-item">
+          <div class="limit-dot"></div>
+          <div class="limit-text"><strong>Regulatory capital constraints</strong>CRE concentration limits, Tier 1 capital ratios, and OCC examination thresholds are not modeled. A bank near regulatory limits faces constraints this tool does not reflect.</div>
+        </div>
+        <div class="limit-item">
+          <div class="limit-dot"></div>
+          <div class="limit-text"><strong>Vintage and seasoning effects</strong>Uniform default assumptions applied across the portfolio. Actual loan performance varies significantly by origination vintage and loan age.</div>
+        </div>
+        <div class="limit-item">
+          <div class="limit-dot"></div>
+          <div class="limit-text"><strong>Operating costs and provisioning</strong>Break-even default rate is a pre-expense upper bound. True break-even — after overhead and ALLL provisioning — is materially lower.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT THIS SHOWS -->
+  <section class="content-section fade-in">
+    <h2>What This Demonstrates</h2>
+    <div class="skills-wrap">
+      <span class="skill-tag">Commercial credit risk framework</span>
+      <span class="skill-tag">NPV & discounted cash flow modeling</span>
+      <span class="skill-tag">Hawaii CRE market knowledge</span>
+      <span class="skill-tag">2025 primary source research</span>
+      <span class="skill-tag">Stress testing methodology</span>
+      <span class="skill-tag">Portfolio-level strategic thinking</span>
+      <span class="skill-tag">Loss given default (LGD) concepts</span>
+      <span class="skill-tag">Break-even analysis</span>
+      <span class="skill-tag">Model limitation awareness</span>
+      <span class="skill-tag">DSCR & credit framework fluency</span>
+      <span class="skill-tag">Board-ready communication</span>
+      <span class="skill-tag">Sensitivity analysis</span>
+    </div>
+  </section>
+
+  <!-- STAR -->
+  <section class="content-section fade-in">
+    <h2>Project Summary</h2>
+    <div class="star-grid">
+      <div class="star-row">
+        <div class="star-label">Situation</div>
+        <div class="star-content"><strong>Portfolio-level commercial credit strategy decisions are typically supported by static, backward-looking reports</strong> — leaving executives without a forward-looking instrument to stress-test approval rate assumptions or visualize break-even default thresholds before committing to a direction.</div>
+      </div>
+      <div class="star-row">
+        <div class="star-label">Task</div>
+        <div class="star-content"><strong>Build a board-ready scenario tool calibrated for Hawaii commercial real estate</strong> — without formal credit training or institutional data — that correctly reflects the risk profile of a Hawaii community bank commercial portfolio using current 2025 data from the FDIC, Federal Reserve, and MBA.</div>
+      </div>
+      <div class="star-row">
+        <div class="star-label">Action</div>
+        <div class="star-content"><strong>Researched Hawaii commercial lending conditions, sourced 2025 data from FDIC Q1 2025, NBER Working Paper W31970, MBA Q2 2025, Colliers Hawaii 2025, and Honolulu Board of Realtors.</strong> Built the six-formula model from first principles, calibrated Hawaii-specific assumptions for NIM, loss severity, and default rate, and built the interactive tool in HTML/CSS/JavaScript.</div>
+      </div>
+      <div class="star-row">
+        <div class="star-label">Result</div>
+        <div class="star-content"><strong>A working credit portfolio strategy tool that demonstrates portfolio-level analytical thinking, Hawaii market knowledge, model limitation awareness, and the ability to translate credit risk concepts into executive-level communication</strong> — built from primary source research and explicitly documenting its own assumptions and scope boundaries.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAKEAWAY -->
+  <section class="takeaway-section fade-in">
+    <div class="takeaway-box">
+      <h2>Analytical Takeaway</h2>
+      <p>
+        The approval rate decision in commercial lending is not simply a credit quality question — it is a portfolio optimization problem. The optimal approval rate is the point at which risk-adjusted return peaks: high enough to capture profitable marginal deals, low enough that the quality degradation of incremental approvals does not erode total return.
+      </p>
+      <p>
+        What makes Hawaii different from the mainland is the relationship between collateral strength and loss severity. <strong>Land scarcity creates a structural floor under CRE values that does not exist in most mainland markets.</strong> This compresses loss severity and raises the break-even default rate — meaning a Hawaii community bank can tolerate a higher default rate before portfolio profitability is impaired, all else equal. That is a material difference in how approval rate strategy should be calibrated.
+      </p>
+      <p>
+        This tool makes that calibration visible and interactive — not as a replacement for underwriting judgment, but as a framework for the strategic conversation that happens before individual deals reach the credit committee.
+      </p>
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  © Jamie Iha — Portfolio Case Study · Commercial Credit Risk Strategy<br>
+  Data Sources: FDIC Q1 2025 · Federal Reserve/NBER W31970 · MBA Q2 2025 · Colliers Hawaii 2025 · Honolulu Board of Realtors Q1 2025
+</footer>
+
+<script>
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:.08});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
